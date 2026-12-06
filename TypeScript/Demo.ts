@@ -320,3 +320,146 @@ a.eat()
 a = new Cat()
 a.sound()
 
+//Interface
+
+interface NewAnimal
+{
+    sound(): void  //unimplemented method
+    eat(): void
+}
+
+class NewDog implements NewAnimal
+{
+    sound(): void {
+        console.log("Barking")
+    }
+    eat(): void {
+        console.log("Eating....")
+    }
+}
+
+class NewCat implements NewAnimal
+{
+    sound(): void 
+    {
+        console.log("Meow")
+    }
+    eat(): void {
+        console.log("Eating........")
+    }
+}
+
+//let na = new NewAnimal() //Interface we can't create object
+
+let na;
+
+na = new NewDog()
+na.sound()
+
+na = new NewCat()
+na.sound()
+
+interface Students
+{
+    name: string
+    id: number
+    course: string
+    city?: string    //optional property
+
+    display(): void
+}
+
+//Interface with Objects
+let st1: Students = {
+    name: "Bala",
+    id: 878,
+    course: "IT",
+    city: "Trichy",
+
+    display(): void {
+       console.log(this.name)
+       console.log(this.id)
+       console.log(this.course) 
+    },
+}
+
+//Interface with Array of Objects
+interface Persons
+{
+    name: string
+    id: number
+}
+
+let newPerson: Persons[] = [
+    {name: "Bala", id: 101},
+    {name: "Mani", id:102},
+    {name: "Ram", id: 103}
+]
+
+interface Camera
+{
+    takePhoto(): void
+}
+
+interface Mobile
+{
+    makeCall(): void
+}
+
+interface FM
+{
+    hearSongs(): void
+}
+
+class AndriodPhone implements Camera, Mobile, FM
+{
+    takePhoto(): void {
+      console.log  
+    }
+    makeCall(): void {
+        
+    }
+    hearSongs(): void {
+        
+    }
+}
+
+//Access Specifiers
+
+//private
+//protected
+//public
+
+class Teacher
+{
+    private name: string = "Bala"
+
+    display(): void
+    {
+        console.log(this.name)
+    }
+}
+
+class Staff extends Teacher
+{
+    displayStaff(): void {
+        console.log(this.name)
+    }
+}
+
+let t = new Teacher()
+console.log(t.name)
+
+type ID = string | number
+
+let empID: ID = 67687
+
+type persons = {
+    name: string
+    id: number
+}
+
+let p1: persons = {
+    name: "Bala",
+    id: 101
+}
